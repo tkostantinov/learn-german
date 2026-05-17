@@ -24,7 +24,7 @@ const MODES = {
   },
 }
 
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent`
+const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`
 
 export default function App() {
   const [mode, setMode] = useState('conversation')
@@ -55,7 +55,11 @@ export default function App() {
         body: JSON.stringify({
           system_instruction: { parts: [{ text: systemInstruction }] },
           contents: history,
-          generationConfig: { maxOutputTokens: 600, temperature: 0.8 }
+          generationConfig: {
+            maxOutputTokens: 600,
+            temperature: 0.8,
+            thinkingConfig: { thinkingBudget: 0 }
+          }
         })
       })
       const data = await res.json()
